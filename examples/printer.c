@@ -209,7 +209,7 @@ void usb_raw_vbus_draw(int fd, uint32_t power) {
 	}
 }
 
-int usb_raw_eps_info(int fd, struct usb_raw_eps_info *info) {
+int usb_raw_eps_info_fn(int fd, struct usb_raw_eps_info *info) {
 	int rv = ioctl(fd, USB_RAW_IOCTL_EPS_INFO, info);
 	if (rv < 0) {
 		perror("ioctl(USB_RAW_IOCTL_EPS_INFO)");
@@ -571,7 +571,7 @@ void process_eps_info(int fd) {
 	struct usb_raw_eps_info info;
 	memset(&info, 0, sizeof(info));
 
-	int num = usb_raw_eps_info(fd, &info);
+	int num = usb_raw_eps_info_fn(fd, &info);
 	for (int i = 0; i < num; i++) {
 		printf("ep #%d:\n", i);
 		printf("  name: %s\n", &info.eps[i].name[0]);

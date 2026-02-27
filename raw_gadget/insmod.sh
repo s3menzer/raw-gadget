@@ -5,3 +5,4 @@ set -eux
 
 sudo modprobe udc_core
 sudo insmod ./raw_gadget.ko
+sudo chmod 666 /dev/raw-gadget

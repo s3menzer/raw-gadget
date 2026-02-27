@@ -5,10 +5,8 @@ CFLAGS=-O2 -Wall -g
 
 .PHONY: all
 
-all: keyboard printer
+all: printer
 
-keyboard: keyboard.c
-	$(CC) -o $@ $< $(CFLAGS) -lpthread
 
 printer: printer.c
 	$(CC) -o $@ $< $(CFLAGS) -lpthread
